@@ -1,3 +1,7 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+
 //Time Complexity: O(len(a))
 //Space Complexity: O(1)
 
@@ -8,4 +12,10 @@ ll kadanes_algorithm(vector<ll>& a) {
        ans = max(c, ans);
    }
    return ans;
+}
+
+int main() {
+    
+
+    return 0;
 }
