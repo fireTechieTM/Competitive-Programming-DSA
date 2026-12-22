@@ -1,6 +1,13 @@
 # Competitive Programming DSA
 Important and commonly used algorithms and data structures in Competitive Programming competitions.
 
+Contents:
+- Common Graph Algorithms
+- Common Dynamic Programming Algorithms (all tabulatively implemented)
+- Combinatorial Based Algorithms
+- Number Theoretic Algorithms
+- Miscellaneous Algorithms & Data Structures
+
 Plans:
 1. Update all templates with descriptive variable names and use cases with a main function
 2. Add std information 
