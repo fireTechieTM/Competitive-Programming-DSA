@@ -30,19 +30,28 @@ int find_successor(vector<vector<int>>& jump, int x, int k) {
    return x;
 }
 
+//Time Complexity: O(n)
+//Space Complexity: O(1)
+int find_cycle(vector<int>& f, int start) {
+    int a = f[start], b = f[f[start]];
+    while(a != b) {
+        a = f[a];
+        b = f[f[b]];
+    }
+    if(a == 0) return -1;
+    
+    a = start;
+    while(a != b) {
+        a = f[a];
+        b = f[b];
+    }
+    return a;
+}
+
+//0 is the null value for non cycling successor graph components
 int main() {
     int n = 8;
-    vector<int> f = {
-        0,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        4
-    };
+    vector<int> f = {0, 2, 3, 4, 5, 6, 7, 8, 4};
 
     vector<vector<int>> jump_table = successor_graph_binary_jump(f);
     cout << "Successor Graph Binary Jump Table" << endl;
@@ -55,7 +64,9 @@ int main() {
 
     cout << "5 forward from node 2 is node " << find_successor(jump_table, 2, 5) << endl;
     cout << "12 forward from node 5 is node " << find_successor(jump_table, 5, 12) << endl;
-    cout << "981,023,683 forward from node 3 is node " << find_successor(jump_table, 3, 981'023'683);
+    cout << "981,023,683 forward from node 3 is node " << find_successor(jump_table, 3, 981'023'683) << endl;
+
+    cout << "The start of the cycle in this graph is at vertex " << find_cycle(f, 1);
 
     return 0;
 }
