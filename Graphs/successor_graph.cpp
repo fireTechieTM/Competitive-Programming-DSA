@@ -38,6 +38,8 @@ int find_cycle(vector<int>& f, int start) {
         a = f[a];
         b = f[f[b]];
     }
+    if(a == 0) return -1;
+    
     a = start;
     while(a != b) {
         a = f[a];
@@ -46,6 +48,7 @@ int find_cycle(vector<int>& f, int start) {
     return a;
 }
 
+//0 is the null value for non cycling successor graph components
 int main() {
     int n = 8;
     vector<int> f = {0, 2, 3, 4, 5, 6, 7, 8, 4};
