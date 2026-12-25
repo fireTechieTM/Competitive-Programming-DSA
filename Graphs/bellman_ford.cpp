@@ -7,7 +7,8 @@ using namespace std;
 const ll INF = 4e18;
 struct Edge { ll a, b, w; };
 
-
+//Time Complexity: O(VE)
+//Space Complexity: O(V)
 vector<ll> bellman_ford(int start, vector<Edge>& edges, int n) {
     vector<ll> distance(n + 1, INF);
     distance[start] = 0;
