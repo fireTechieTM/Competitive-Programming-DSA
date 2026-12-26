@@ -1,6 +1,9 @@
+#include <iostream>
+using ll = long long;
+using namespace std;
+
 //Time Complexity: O(logb)
 //Space Complexity: O(1)
-
 ll power(ll a, ll b, ll MOD = 1e9 + 7){
    ll ans = 1;
    while(b) {
